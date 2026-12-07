@@ -39,7 +39,7 @@ create table vedas (
     fecha_inicio                date not null,
     fecha_fin                   date not null,
     descripcion                 varchar(300),
-    constraint veda_fechas_ck check (fecha_fin >= fecha_inicio)
+    constraint veda_fechas_ck check (fecha_fin > fecha_inicio)
 );
 
 comment on table  vedas                                     is 'períodos de prohibición de captura por especie, a nivel nacional o por cuenca.';

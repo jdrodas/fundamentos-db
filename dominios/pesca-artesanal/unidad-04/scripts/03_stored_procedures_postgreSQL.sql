@@ -364,19 +364,29 @@ begin
     raise notice 'Captura_id: %, mensaje: %', v_captura_id, v_mensaje;
 end;
 $$;
- 
+
+-- Intentar actualizar una captura de una faena existente, 
+-- cambiando la especie a bocachico cuando está permitido
+-- y con una capacidad de carga suficiente (debe pasar)
+do $$
+declare
+    v_captura_id            integer := 233;
+    v_cantidad_kg_nueva     numeric := 7;
+    v_especie_id_nueva      integer := 11;
+    v_mensaje               varchar;
+begin
+    call p_actualiza_captura(v_captura_id,v_cantidad_kg_nueva,v_especie_id_nueva,v_mensaje);
+    raise notice 'Captura_id: %, mensaje: %', v_captura_id, v_mensaje;
+
+end;
+$$;
+
 -- Intentar eliminar una captura de una faena ya cerrada (debe fallar)
 do $$
 declare
-    v_captura_id integer;
+    v_captura_id integer :=621;
     v_mensaje    varchar;
 begin
-    select c.id into v_captura_id
-    from capturas c
-        join faenas f on f.id = c.faena_id
-    where f.fecha_retorno is not null
-    limit 1;
-
     call p_elimina_captura(v_captura_id, v_mensaje);
     raise notice 'mensaje: %', v_mensaje;
 end;

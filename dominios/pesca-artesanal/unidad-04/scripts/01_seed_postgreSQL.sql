@@ -53,11 +53,11 @@ where e.nombre_comun = 'Mero guasa';
 
 -- Veda futura: pargo lunarejo, segundo semestre de 2026, aún no vigente
 -- a la fecha de las capturas y faenas registradas en el seed del curso.
-insert into veda (especie_id, cuenca_id, fecha_inicio, fecha_fin, descripcion)
-select e.especie_id, c.cuenca_id, '2026-11-01'::date, '2026-11-30'::date,
+insert into vedas (especie_id, cuenca_id, fecha_inicio, fecha_fin, descripcion)
+select e.id, c.id, '2026-11-01'::date, '2026-11-30'::date,
        'veda futura de pargo lunarejo en la cuenca caribe, no vigente durante el período de capturas registradas.'
-from especie e
-join cuenca  c on c.nombre = 'Caribe'
+from especies e
+join cuencas  c on c.nombre = 'Caribe'
 where e.nombre_comun = 'Pargo lunarejo';
 
 -- -----------------------------------------------------------------------------

@@ -172,33 +172,7 @@ $$;
 
 comment on function f_capturas_de_faena(integer) is
     'Detalle de capturas de una faena: pescador, especie, método, cantidad y fecha.';
-create or replace function f_capturas_de_faena(p_faena_id integer)
-returns table (
-    captura_id     integer,
-    pescador_id    integer,
-    especie        varchar,
-    metodo         varchar,
-    cantidad_kg    numeric,
-    fecha_hora     timestamp
-)
-language sql
-as $$
-    select
-        c.id,
-        c.pescador_id,
-        e.nombre_comun,
-        mt.nombre,
-        c.cantidad_kg,
-        c.fecha_hora
-    from capturas c
-    join especies      e  on e.id  = c.especie_id
-    join metodos_pesca mt on mt.id  = c.metodo_id
-    where c.faena_id = p_faena_id
-    order by c.fecha_hora;
-$$;
 
-comment on function f_capturas_de_faena(integer) is
-    'Detalle de capturas de una faena: pescador, especie, método, cantidad y fecha.';
 
 -- -----------------------------------------------------------------------------
 -- 2.2. f_pescadores_disponibles_para_faena
